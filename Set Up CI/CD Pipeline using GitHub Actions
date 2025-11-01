@@ -1,0 +1,64 @@
+🧩 Project Structure Example
+your-nodejs-project/
+│
+├── .github/
+│   └── workflows/
+│       └── main.yml
+├── package.json
+├── server.js
+└── README.md
+
+⚙️ 1️⃣ Example Workflow File: .github/workflows/main.yml
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main  # Trigger workflow on push to main branch
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout the repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Node.js environment
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # Step 4: Run tests (optional if you have npm test configured)
+      - name: Run tests
+        run: npm test
+
+      # Step 5: Build the project
+      - name: Build project
+        run: npm run build
+
+      # (Optional) Step 6: Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages
+        if: success()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build
+{
+  "name": "ci-cd-demo",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo 'Running tests...' && exit 0",
+    "build": "echo 'Building project...' && mkdir -p build && echo '<h1>Build Successful</h1>' > build/index.html"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
